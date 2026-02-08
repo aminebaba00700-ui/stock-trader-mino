@@ -121,102 +121,122 @@ function App() {
     // Add your OTC trading logic here
   };
 
-return (
-  <div className="min-h-screen bg-gradient-to-br from-[#0b001f] via-[#0f0f17] to-[#000] text-white flex flex-col items-center justify-center gap-12 px-4 py-8 overflow-hidden">
-    {/* العنوان مع glow خفيف */}
-    <h1 className="text-5xl md:text-7xl font-black tracking-widest text-center drop-shadow-[0_0_30px_rgba(255,255,255,0.4)] animate-pulse-slow">
-      STOCK TRADER
-    </h1>
+import React, { useEffect } from 'react';
+import { useInitData, useThemeParams } from '@telegram-apps/sdk-react';
 
-    <p className="text-xl md:text-2xl text-gray-300 mb-6 drop-shadow-md">
-      Welcome back, {username}
-    </p>
+function App() {
+  const initData = useInitData();
+  const theme = useThemeParams();
 
-    {/* Market Status مع تأثير خفيف */}
-    <div className="text-center mb-10">
-      <div className="text-4xl md:text-5xl font-extrabold text-red-600 drop-shadow-[0_0_20px_rgba(220,38,38,0.6)] animate-glow-red">
+  const username = initData?.user?.username 
+    ? @${initData.user.username} 
+    : initData?.user?.firstName || 'Mino';
+
+  useEffect(() => {
+    document.body.style.background = theme.bgColor || '#0f0f17';
+    document.body.style.color = theme.textColor || '#ffffff';
+  }, [theme]);
+
+  return (
+    <div style={{
+      minHeight: '100vh',
+      background: theme.bgColor || '#0f0f17',
+      color: theme.textColor || '#ffffff',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '20px',
+      fontFamily: 'Segoe UI, sans-serif',
+      textAlign: 'center',
+    }}>
+      <h1 style={{
+        fontSize: '3rem',
+        fontWeight: 'bold',
+        marginBottom: '10px',
+        color: theme.accentTextColor || '#00ff9d',
+      }}>
+        STOCK TRADER
+      </h1>
+
+      <p style={{ fontSize: '1.5rem', marginBottom: '30px' }}>
+        Welcome back, {username}
+      </p>
+
+      <div style={{
+        fontSize: '2rem',
+        fontWeight: 'bold',
+        color: '#ff4d4d',
+        marginBottom: '10px',
+      }}>
         Market is CLOSED
       </div>
-      <p className="text-lg md:text-xl text-gray-400 mt-3">
+
+      <p style={{ fontSize: '1.2rem', opacity: 0.8, marginBottom: '40px' }}>
         Come back on Monday at 9:30 AM EST
       </p>
-    </div>
 
-    {/* الأيقونات + الكتابة مع هالات و hover effect */}
-    <div className="flex flex-row items-start justify-center gap-10 md:gap-20 w-full max-w-4xl">
-      {/* Global */}
-      <button
-        type="button"
-        onClick={handleGlobalClick}
-        className="group relative flex flex-col items-center gap-5 w-1/2 max-w-xs transition-all duration-500 hover:scale-110 hover:-translate-y-3 bg-transparent border-0 cursor-pointer p-0"
-      >
-        <div className="relative w-36 h-36 md:w-44 md:h-44 rounded-3xl bg-gradient-to-br from-gray-900 to-black flex items-center justify-center shadow-[0_0_40px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_80px_rgba(59,130,246,0.8)] transition-shadow duration-500 border border-blue-600/40">
-          <div className="text-7xl md:text-8xl drop-shadow-[0_0_20px_rgba(59,130,246,0.9)] group-hover:drop-shadow-[0_0_40px_rgba(59,130,246,1)] transition-all duration-500">
-            🌍
-          </div>
-        </div>
-        <span className="text-2xl md:text-3xl font-bold text-blue-300 group-hover:text-blue-200 drop-shadow-md transition-colors">
+      <div style={{ display: 'flex', gap: '30px', marginBottom: '50px' }}>
+        <button style={{
+          padding: '18px 50px',
+          fontSize: '1.5rem',
+          background: '#00c853',
+          color: '#fff',
+          border: 'none',
+          borderRadius: '16px',
+          cursor: 'pointer',
+          boxShadow: '0 6px 20px rgba(0,200,83,0.4)',
+        }}>
           Global
-        </span>
-        <span className="text-base md:text-lg text-gray-400 text-center group-hover:text-gray-300 transition-colors">
-          International markets
-        </span>
-      </button>
+        </button>
 
-      {/* OTC */}
-      <button
-        type="button"
-        onClick={handleOTCClick}
-        className="group relative flex flex-col items-center gap-5 w-1/2 max-w-xs transition-all duration-500 hover:scale-110 hover:-translate-y-3 bg-transparent border-0 cursor-pointer p-0"
-      >
-        <div className="relative w-36 h-36 md:w-44 md:h-44 rounded-3xl bg-gradient-to-br from-gray-900 to-black flex items-center justify-center shadow-[0_0_40px_rgba(239,68,68,0.5)] group-hover:shadow-[0_0_80px_rgba(239,68,68,0.8)] transition-shadow duration-500 border border-red-600/40">
-          <div className="text-7xl md:text-8xl drop-shadow-[0_0_20px_rgba(239,68,68,0.9)] group-hover:drop-shadow-[0_0_40px_rgba(239,68,68,1)] transition-all duration-500">
-            💲
-          </div>
-        </div>
-        <span className="text-2xl md:text-3xl font-bold text-red-300 group-hover:text-red-200 drop-shadow-md transition-colors">
+        <button style={{
+          padding: '18px 50px',
+          fontSize: '1.5rem',
+          background: '#ff5252',
+          color: '#fff',
+          border: 'none',
+          borderRadius: '16px',
+          cursor: 'pointer',
+          boxShadow: '0 6px 20px rgba(255,82,82,0.4)',
+        }}>
           OTC
-        </span>
-        <span className="text-base md:text-lg text-gray-400 text-center group-hover:text-gray-300 transition-colors">
-          Over-the-counter
-        </span>
-      </button>
-    </div>
-
-    {/* الساعة مع هالة قوية */}
-    <div className="mt-12 flex flex-col items-center gap-5">
-      <div className="relative w-52 h-52 md:w-64 md:h-64 rounded-full bg-gradient-to-br from-black via-gray-950 to-gray-900 flex items-center justify-center shadow-[0_0_60px_rgba(234,179,8,0.6)] group-hover:shadow-[0_0_100px_rgba(234,179,8,0.9)] transition-all duration-700 border-4 border-yellow-600/50">
-        <div className="text-6xl md:text-8xl font-mono text-yellow-400 drop-shadow-[0_0_30px_rgba(234,179,8,0.9)] animate-pulse-fast">
-          {timerText}
-        </div>
+        </button>
       </div>
-      <span className="text-2xl md:text-3xl font-medium text-yellow-300 drop-shadow-lg">
+
+      <div style={{
+        fontSize: '4.5rem',
+        fontWeight: 'bold',
+        color: theme.accentTextColor || '#ffeb3b',
+        margin: '20px 0',
+      }}>
+        00:00:00
+      </div>
+
+      <p style={{ fontSize: '1.4rem', opacity: 0.9 }}>
         Next session in
-      </span>
-    </div>
+      </p>
 
-    {/* الإحصائيات مع تأثير بسيط */}
-    <div className="mt-12 flex justify-center gap-16 md:gap-24 text-center">
-      <div className="flex flex-col items-center group">
-        <div className="text-5xl md:text-6xl font-black text-green-400 group-hover:text-green-300 transition-colors drop-shadow-lg">
-          0
+      <div style={{
+        display: 'flex',
+        gap: '60px',
+        marginTop: '50px',
+        fontSize: '1.3rem',
+      }}>
+        <div>
+          <div style={{ fontSize: '3rem', color: '#00ff9d' }}>0</div>
+          WIN
         </div>
-        <div className="text-lg font-semibold text-gray-300 mt-2">WIN</div>
-      </div>
-      <div className="flex flex-col items-center group">
-        <div className="text-5xl md:text-6xl font-black text-red-500 group-hover:text-red-400 transition-colors drop-shadow-lg">
-          0
+        <div>
+          <div style={{ fontSize: '3rem', color: '#ff5252' }}>0</div>
+          LOSS
         </div>
-        <div className="text-lg font-semibold text-gray-300 mt-2">LOSS</div>
-      </div>
-      <div className="flex flex-col items-center group">
-        <div className="text-5xl md:text-6xl font-black text-yellow-400 group-hover:text-yellow-300 transition-colors drop-shadow-lg">
-          0%
+        <div>
+          <div style={{ fontSize: '3rem', color: '#ffeb3b' }}>0%</div>
+          RATE
         </div>
-        <div className="text-lg font-semibold text-gray-300 mt-2">RATE</div>
       </div>
     </div>
-  </div>
   );
 }
 
